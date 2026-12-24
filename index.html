@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our anniversary</title>
+<meta name="claude:search" content="An anniversary website for a couple. It counts the days together, shows favorite memories, opens a love letter and reveals reasons for love one at a time. Rose and deep green with serif type.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6e3e4;--ink:#1f3d3a;--accent:#a2334f;--card:#fffaf8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#152826;--ink:#f6e3e4;--accent:#f092a8;--card:#1f3936}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#152826;--ink:#f6e3e4;--accent:#f092a8;--card:#1f3936}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.6 Karla,system-ui,sans-serif}
+main{max-width:38rem;margin:auto;padding:0 1.25rem 4rem}
+h1,h2,.big{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.1}
+header{min-height:80vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+h1{font-size:clamp(2.6rem,11vw,5rem);margin:0;overflow-wrap:anywhere}
+.big{font-size:clamp(5rem,28vw,10rem);color:var(--accent);margin:1.5rem 0 0}
+h2{font-size:2rem;margin:4rem 0 1rem}
+figure{margin:0 0 2.5rem;background:var(--card);padding:.75rem .75rem 1.25rem;border-radius:4px}
+img{display:block;width:100%;height:auto}
+figcaption{padding:1rem .5rem 0}figcaption b{display:block;font:1.5rem Gloock,Georgia,serif;color:var(--accent)}
+button,summary{font:600 1rem Karla,system-ui,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:2rem;padding:.8rem 1.4rem;cursor:pointer}
+summary{display:inline-block;list-style:none}
+.note{background:var(--card);padding:1.5rem;margin-top:1rem;border-radius:4px}
+#show img{height:65vh;object-fit:contain}
+#show figure[hidden]{display:none}
+.bar{display:flex;gap:.5rem;justify-content:center}
+#cover{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem}
+#cover[hidden]{display:none}#cover p{font:2rem Gloock,Georgia,serif}
+#clock,#soon{text-align:center;margin:.3rem 0;font-variant-numeric:tabular-nums}
+#show figure{animation:in .8s}@keyframes in{from{opacity:0;transform:scale(.97)}}
+#prog{height:4px;background:var(--accent);transform-origin:left;transform:scaleX(0);margin-bottom:1rem}
+#prog.run{animation:fill 7s linear forwards}@keyframes fill{to{transform:scaleX(1)}}
+#thumbs{display:flex;gap:.4rem;overflow-x:auto;padding:.5rem 0}
+#thumbs button{flex:none;padding:0;border-radius:4px;border:3px solid transparent;background:none}
+#thumbs button[aria-current=true]{border-color:var(--accent)}#thumbs img{width:56px;height:56px;object-fit:cover}
+.heart{position:fixed;bottom:0;z-index:30;color:var(--accent);pointer-events:none;animation:up 3s ease-in forwards}
+@keyframes up{to{transform:translateY(-90vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.heart{display:none}}
+#no{transition:left .2s,top .2s}
+#thumbs{display:none}
+#show figure{position:relative;height:80vh;min-height:28rem;margin:0;padding:0;overflow:hidden;border-radius:1.5rem;background:#0d1716;color:#fff}
+#show figure::before{content:"";position:absolute;inset:-2rem;background:var(--photo) center/cover;filter:blur(24px) brightness(.55)}
+#show img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:zoom 7s ease-out forwards}
+#show figcaption{position:absolute;inset:auto 0 0;padding:5rem 1.25rem 1.25rem;background:linear-gradient(transparent,rgba(0,0,0,.8) 45%);font-size:.95rem;line-height:1.5;text-align:center;animation:rise 1s .4s both}
+#show figcaption b{color:#ffc2d1;font-size:1.6rem;margin:.4rem 0}
+#show figure.clean figcaption{display:none}
+@keyframes zoom{to{transform:scale(1.08)}}@keyframes rise{from{opacity:0;transform:translateY(1.5rem)}}
+#prog{margin-bottom:.5rem;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="cover"><p>Do you love me?</p><div class="bar"><button id="open">Yes</button><button id="no" type="button">No</button></div></div>
+<main>
+<header>
+<h1 id="names"></h1>
+<div class="big" id="days"></div>
+<p id="since"></p>
+<p id="clock"></p>
+<p id="soon"></p>
+</header>
+<h2>Our moments</h2>
+<div id="prog"></div>
+<div id="show">
+<figure><img src="photos/1.jpg" alt="Cozy Nights & Soft Glow"><figcaption><b>Cozy Nights & Soft Glow</b>Wrapped up in warmth with nowhere else to be, just the two of us glowing in our own little world. Even the quietest nights feel like magic when I’m right next to you.<b>Pink Glow &amp; Cozy Nights</b>Wrapped up in warmth, soft pink light, and your cutest pout—just a quiet reminder that my favorite place to be will always be right next to you.</figcaption></figure>
+<figure><img src="photos/2.jpg" alt="Date Night Energy"><figcaption><b>Date Night Energy</b>From the playful competition to the quiet smiles in between, you turn every simple hangout into my favorite memory. Looking at you here, I already know I won the best prize.</figcaption></figure>
+<figure><img src="photos/3.jpg" alt="Quiet Closeness"><figcaption><b>Quiet Closeness</b>No need for big moments or bright lights—just leaning in close, feeling safe, and knowing that home isn't a place, it's right here beside you.</figcaption></figure>
+<figure><img src="photos/4.jpg" alt="Effortless Peace"><figcaption><b>Effortless Peace</b>The kind of comfort where words aren't even necessary. Just sitting together, completely at ease, with the person who makes my heart feel the calmest.</figcaption></figure>
+<figure><img src="photos/5.jpg" alt="Pure Sunshine"><figcaption><b>Pure Sunshine</b>A smile so bright it makes everything else fade into the background. Looking at you like this reminds me every single day how lucky I am to call you mine.</figcaption></figure>
+
+<figure><img src="photos/6.jpg" alt="Forever Begins"><figcaption><b>Forever Begins</b>Standing side by side, dressed in our best, stepping into the most beautiful chapter of our lives. You look breathtaking, and every dream I ever had feels real right here.</figcaption></figure>
+<figure><img src="photos/7.jpg" alt="The Way We Look at Each Other"><figcaption><b>The Way We Look at Each Other</b>Under the flowers and the arches, the whole world could disappear and I’d still only have eyes for you. This is what a fairytale looks like in real life.</figcaption></figure>
+<figure><img src="photos/8.jpg" alt="Effortless Grace"><figcaption><b>Effortless Grace</b>Even in a simple mirror moment, you carry a quiet kind of beauty that stops me in my tracks. Every little detail about you is my favorite.</figcaption></figure>
+<figure><img src="photos/9.jpg" alt="Best Friends in Love"><figcaption><b>Best Friends in Love</b>Romance isn't just dressed-up nights—it's face masks, matching greens, and laughing through the silly moments together. I wouldn't want to do life's messy, fun days with anyone else.</figcaption></figure>
+<figure><img src="photos/10.jpg" alt="Starry Night Out"><figcaption><b>Starry Night Out</b>Dressed up under the night lights, stealing a quiet moment just for the two of us. No matter how bright the city is, you’re always the best view.<b>Midnight Magic</b>Dressed up and close together under the evening lights, stealing a moment that feels like it belongs only to us. Every night out with you feels like a date I never want to end.</figcaption></figure>
+<figure><img src="photos/11.jpg" alt="Partners in Crime"><figcaption><b>Partners in Crime</b>Even with ridiculous filters and matching mustaches, you’re still my favorite person to laugh with. Loving you means never having to take life too seriously.</figcaption></figure>
+<figure><img src="photos/12.jpg" alt="My Favorite Birthday Girl"><figcaption><b>My Favorite Birthday Girl</b>Big eyes, a pink party hat, and the cutest little pout—even when you’re being completely goofy, you still manage to steal my heart all over again.</figcaption></figure>
+<figure><img src="photos/13.jpg" alt="Under the Fairy Lights"><figcaption><b>Under the Fairy Lights</b>Surrounded by glowing lanterns and warm night air, yet the only light I’m really looking at is the one in your eyes. Nights like this with you feel endless.</figcaption></figure>
+<figure><img src="photos/14.jpg" alt="Warm Coffee, Warmer Smile"><figcaption><b>Warm Coffee, Warmer Smile</b>Sitting across from you in the soft cafe glow is my favorite kind of therapy. That gentle smile of yours makes every evening feel like a dream.</figcaption></figure>
+<figure><img src="photos/15.jpg" alt="The Cutest Attitude"><figcaption><b>The Cutest Attitude</b>Even your playful little pout has me completely wrapped around your finger. Somehow, you make even a side-eye look effortlessly adorable.</figcaption></figure>
+<figure><img src="photos/16.jpg" alt="Quiet Elegance"><figcaption><b>Quiet Elegance</b>Just you, an iced coffee, and the night sky behind you—looking effortlessly stunning without even trying. I could sit across from this view forever.</figcaption></figure>
+<figure><img src="photos/17.jpg" alt="Lighting Up the Night"><figcaption><b>Lighting Up the Night</b>The city lights are shining behind you, but nothing compares to the way your smile lights up the whole table. You are pure joy.</figcaption></figure>
+<figure><img src="photos/18.jpg" alt="Celebrating You"><figcaption><b>Celebrating You</b>Pink party hat on, leaning in close, and making another memory I’ll never forget. Every year I get to celebrate you is my favorite year.</figcaption></figure>
+<figure><img src="photos/19.jpg" alt="Roses for My Rose"><figcaption><b>Roses for My Rose</b>Holding a bouquet of red and white roses under a sky of golden lights, yet you’re still the most breathtaking flower in the room.</figcaption></figure>
+<figure><img src="photos/20.jpg" alt="Peeking Through the Sun"><figcaption><b>Peeking Through the Sun</b>Playfully shielding your eyes from the light, not realizing that you’re the brightest part of my entire day. Effortlessly cute, every single time.</figcaption></figure>
+<figure><img src="photos/21.jpg" alt="Dancing Lights & Radiant Smiles"><figcaption><b>Dancing Lights & Radiant Smiles</b>With the blue fountain glowing behind you, you’re still the brightest thing in the entire night. Seeing you this happy is my favorite sight in the world.</figcaption></figure>
+<figure><img src="photos/22.jpg" alt="Too Cute to Handle"><figcaption><b>Too Cute to Handle</b>Even when you’re giving me that dramatic little pout, all I want to do is pull you in for a hug and make you smile. You’re effortlessly adorable in every single mood.</figcaption></figure>
+<figure><img src="photos/23.jpg" alt="Gliding Through Life Together"><figcaption><b>Gliding Through Life Together</b>Cold ice, warm hearts, and festive lights all around us. Whether we’re keeping our balance on the rink or navigating life, I always want you right there in front of me with me having your back.</figcaption></figure>
+<figure><img src="photos/24.jpg" alt="Sweetest Moments"><figcaption><b>Sweetest Moments</b>Hand in hand, cutting the cake and sharing life’s sweetest celebrations together. It’s the simple, warm moments at home with you that I treasure the most.</figcaption></figure>
+<figure><img src="photos/25.jpg" alt="Lost in Thought"><figcaption><b>Lost in Thought</b>Quietly resting your cheek on your hand, looking off into the distance—you don’t even realize how captivating you look in your most candid, peaceful moments.</figcaption></figure>
+<figure><img src="photos/26.jpg" alt="Absolute Royalty"><figcaption><b>Absolute Royalty</b>Dressed in rich brown and shimmering details, blowing a kiss that could stop time. You look completely breathtaking, like a vision straight out of a dream.</figcaption></figure>
+<figure><img src="photos/27.jpg" alt="Soft & Sweet"><figcaption><b>Soft & Sweet</b>Cozy at home with that gentle, shy charm that makes my heart melt every time. Even on the most relaxed days, you’re effortlessly my favorite person to look at.</figcaption></figure>
+<figure><img src="photos/28.jpg" alt="Golden Hour & Flowers"><figcaption><b>Golden Hour & Flowers</b>Even with the sunset painting the water in gold and a bouquet of flowers in your hand, that smile peeking out is still the most breathtaking part of the whole evening.</figcaption></figure>
+<figure><img src="photos/29.jpg" alt="Glam & Goofy"><figcaption><b>Glam & Goofy</b>You looking effortlessly gorgeous while I’m right beside you making ridiculous faces—this is basically us in a nutshell, and I wouldn’t trade our energy for anything in the world.</figcaption></figure>
+<figure><img src="photos/30.jpg" alt="Arm in Arm"><figcaption><b>Arm in Arm</b>Walking through every big day and every milestone with your arm linked in mine. Looking sharp together, standing side by side, and ready for whatever comes next.</figcaption></figure>
+</div>
+<div class="bar"><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button></div>
+<div id="thumbs"></div>
+<p id="count" style="text-align:center"></p>
+<h2>A letter for you</h2>
+<details><summary>Open the letter</summary><div class="note" id="letter"></div></details>
+<h2>Why I love you</h2>
+<button id="more">Show me the reason</button>
+<p class="note" id="reason" aria-live="polite" hidden></p>
+</main>
+<script>
+// Change these to your own details
+const us={
+names:"You & your love",
+date:"2024-12-22",
+letter:"My love, happy anniversary. Every day with you feels like home, and I can’t wait to marry you.",
+reasons:["Just you. All of you, your whole self. ♥"]
+};
+const $=id=>document.getElementById(id);
+const [y,m,d]=us.date.split("-").map(Number),now=new Date();
+const n=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(y,m-1,d))/864e5);
+$("names").textContent=us.names;
+$("days").textContent=n;
+$("since").textContent="days together, since "+new Date(y,m-1,d).toLocaleDateString("en",{dateStyle:"long"});
+$("letter").textContent=us.letter;
+let i=0;
+$("more").onclick=()=>{$("reason").hidden=false;$("reason").textContent=us.reasons[i++%us.reasons.length];$("more").textContent="It’s all of you"};
+const slides=[...document.querySelectorAll("#show figure")];
+let cur=0,timer;
+function show(k){cur=(k+slides.length)%slides.length;slides.forEach((s,j)=>s.hidden=j!==cur);$("count").textContent=(cur+1)+" of "+slides.length;if($("thumbs").children.length){mark();bar()}}
+function play(on){clearInterval(timer);timer=on?setInterval(()=>show(cur+1),7000):0;$("play").textContent=on?"Pause":"Play";if($("thumbs").children.length)bar()}
+$("prev").onclick=()=>{play(false);show(cur-1)};
+$("next").onclick=()=>{play(false);show(cur+1)};
+$("play").onclick=()=>play(!timer);
+let x0;
+$("show").ontouchstart=e=>x0=e.touches[0].clientX;
+$("show").ontouchend=e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){play(false);show(cur+(dx<0?1:-1))}};
+function hearts(){for(let k=0;k<18;k++){const s=document.createElement("span");s.className="heart";s.textContent="♥";s.style.cssText=`left:${Math.random()*95}%;font-size:${1+Math.random()*1.5}rem;animation-delay:${Math.random()}s`;document.body.append(s);setTimeout(()=>s.remove(),4500)}}
+const start=new Date(y,m-1,d);
+function tick(){const t=new Date(),s=Math.floor((t-start)/1000);$("clock").textContent=`and ${Math.floor(s/3600)%24} hours, ${Math.floor(s/60)%60} minutes, ${s%60} seconds`;
+const today=new Date(t.getFullYear(),t.getMonth(),t.getDate());let nx=new Date(t.getFullYear(),m-1,d);if(nx<today)nx.setFullYear(nx.getFullYear()+1);
+const left=Math.round((nx-today)/864e5);$("soon").textContent=left?`${left} days until our next anniversary`:"Happy anniversary ♥"}
+tick();setInterval(tick,1000);
+slides.forEach((sl,k)=>{const b=document.createElement("button"),i=sl.querySelector("img").cloneNode();b.append(i);b.onclick=()=>{play(false);show(k)};$("thumbs").append(b)});
+function mark(){[...$("thumbs").children].forEach((b,k)=>b.setAttribute("aria-current",k===cur));const b=$("thumbs").children[cur];if(b)$("thumbs").scrollTo({left:b.offsetLeft-$("thumbs").offsetLeft-$("thumbs").clientWidth/2+28})}
+function bar(){const p=$("prog");p.classList.remove("run");void p.offsetWidth;if(timer)p.classList.add("run")}
+$("open").onclick=()=>{$("cover").hidden=true;hearts();play(!matchMedia("(prefers-reduced-motion:reduce)").matches)};
+function flee(e){e.preventDefault();const b=$("no"),w=b.offsetWidth,ht=b.offsetHeight,o=$("open").getBoundingClientRect();let px,py,n=0;
+do{px=20+Math.random()*(innerWidth-w-40);py=60+Math.random()*(innerHeight-ht-120)}while(++n<50&&Math.abs(px-o.left)<w+40&&Math.abs(py-o.top)<ht+40);
+b.style.position="fixed";b.style.left=px+"px";b.style.top=py+"px"}
+for(const ev of ["pointerenter","pointerdown","click"])$("no").addEventListener(ev,flee);
+$("more").addEventListener("click",hearts);
+slides.forEach(s=>{s.style.setProperty("--photo",`url("${s.querySelector("img").getAttribute("src")}")`);s.onclick=()=>{const c=s.classList.toggle("clean");play(false);$("play").textContent="Play"}});
+show(0);
+</script>
+</body>
+</html>
